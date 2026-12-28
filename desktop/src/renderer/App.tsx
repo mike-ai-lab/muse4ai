@@ -77,6 +77,27 @@ function useBoot() {
   }, []);
 }
 
+export type Theme = "light" | "dark";
+const THEME_KEY = "muse4ai-theme";
+
+export function getTheme(): Theme {
+  return (localStorage.getItem(THEME_KEY) as Theme | null) ?? "dark";
+}
+export function setTheme(t: Theme): void {
+  localStorage.setItem(THEME_KEY, t);
+  document.documentElement.dataset.theme = t;
+  window.dispatchEvent(new CustomEvent("muse4ai-theme", { detail: t }));
+}
+
+function useTheme() {
+  useEffect(() => {
+    const apply = () => { document.documentElement.dataset.theme = getTheme(); };
+    apply();
+    window.addEventListener("muse4ai-theme", apply);
+    return () => window.removeEventListener("muse4ai-theme", apply);
+  }, []);
+}
+
 function useDisplayMode() {
   const mode = useUi((s) => s.snap?.settings.displayMode ?? "auto");
   const gpu = useUi((s) => s.snap?.engine.gpuCompositing ?? true);
@@ -111,6 +132,7 @@ function useLanguage(): Locale {
 
 export function App() {
   useBoot();
+  useTheme();
   useDisplayMode();
   const lang = useLanguage();
   const ready = useUi((s) => s.ready);

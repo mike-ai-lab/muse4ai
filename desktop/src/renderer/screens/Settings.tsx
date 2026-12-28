@@ -1,5 +1,6 @@
-import { AlertTriangle, Bell, Cable, Copy, FileArchive, FolderOpen, Gauge, Info, ListOrdered, MoreHorizontal, Network, Plug, RefreshCw, Shield, SlidersHorizontal, Trash2, Upload, Unlink } from "lucide-react";
+import { AlertTriangle, Bell, Cable, Copy, FileArchive, FolderOpen, Gauge, Info, ListOrdered, Moon, MoreHorizontal, Network, Plug, RefreshCw, Shield, SlidersHorizontal, Sun, Trash2, Upload, Unlink } from "lucide-react";
 import { useEffect, useState } from "react";
+import { getTheme, setTheme, type Theme } from "../App";
 import { BRAND } from "@shared/brand";
 import { formatBytes, formatDateTime, formatLatency, formatNumber } from "@shared/format";
 import { namesSummary, proxyUsers, usedProxyCount } from "@shared/proxyShare";
@@ -96,6 +97,7 @@ function Row({ label, hint, children }: { label: string; hint?: string; children
 function General() {
   const s = useUi((x) => x.snap?.settings);
   const engine = useUi((x) => x.snap?.engine);
+  const [theme, setThemeState] = useState<Theme>(getTheme);
   if (!s || !engine) return null;
   // R21: three choices. Until the user picks one, the machine default is shown as the selected choice.
   const machineDefault = engine.gpuCompositing ? "full" : "light";
@@ -122,6 +124,21 @@ function General() {
         <p className="text-sm text-ink-2">{t("Đổi thư mục chỉ áp dụng cho tệp mới; tệp cũ giữ nguyên chỗ. Còn trống {diskFreeBytes}.", { diskFreeBytes: formatBytes(engine.diskFreeBytes ?? 0) })}</p>
       </Card>
       <Card title={t("Hiển thị")} sub={t("Đang dùng: {effective}", { effective })}>
+        <Row label={t("Dark mode")} hint={t("Reduces glare and improves contrast in low-light environments.")}>
+          <div className="flex items-center gap-2">
+            <Sun className="size-4 text-ink-2" />
+            <Switch
+              label={t("Dark mode")}
+              checked={theme === "dark"}
+              onChange={(v) => {
+                const next: Theme = v ? "dark" : "light";
+                setThemeState(next);
+                setTheme(next);
+              }}
+            />
+            <Moon className="size-4 text-ink-2" />
+          </div>
+        </Row>
         <Segmented
           label={t("Chế độ kính")}
           value={chosen}

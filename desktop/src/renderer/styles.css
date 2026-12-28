@@ -79,6 +79,56 @@
   color-scheme: light;
 }
 
+/* Dark theme — overrides all design tokens. Applied via html[data-theme="dark"]. */
+html[data-theme="dark"] {
+  --color-canvas: #18171a;
+  --color-canvas-deep: #111013;
+  --color-surface: #1e1d21;
+  --color-ink: #f0eee8;
+  --color-ink-2: #a09b92;
+  --color-ink-3: #8a8480;
+  --color-line: rgb(240 238 232 / 0.08);
+  --color-line-strong: rgb(240 238 232 / 0.14);
+  --color-accent: #5b8af0;
+  --color-accent-soft: rgb(91 138 240 / 0.16);
+  --color-accent-ink: #93b4f7;
+  --color-ok: #4caf84;
+  --color-ok-soft: rgb(76 175 132 / 0.16);
+  --color-ok-ink: #7dd4aa;
+  --color-attention: #e0a830;
+  --color-attention-soft: rgb(224 168 48 / 0.16);
+  --color-attention-ink: #f0c860;
+  --color-danger: #e05c54;
+  --color-danger-soft: rgb(224 92 84 / 0.16);
+  --color-danger-ink: #f08880;
+  --color-neutral: #6e6860;
+  --color-neutral-soft: rgb(110 104 96 / 0.20);
+  --color-on-ink: #18171a;
+  --color-scrim: rgb(0 0 0 / 0.5);
+  --color-brand: #d4922a;
+  --color-brand-gold: #f0b84a;
+
+  --glass-bg: rgb(30 29 33 / 0.72);
+  --glass-strong-bg: rgb(30 29 33 / 0.90);
+  --glass-border: rgb(255 255 255 / 0.08);
+  --glass-outline: rgb(255 255 255 / 0.04);
+  --shadow-float: 0 12px 40px -12px rgb(0 0 0 / 0.4);
+  --shadow-pop: 0 24px 64px -16px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] .canvas-glow {
+  background:
+    radial-gradient(40% 50% at 12% 8%, rgb(60 50 80 / 0.3), transparent 70%),
+    radial-gradient(45% 55% at 88% 18%, rgb(30 50 80 / 0.25), transparent 70%),
+    radial-gradient(50% 60% at 70% 95%, rgb(50 40 30 / 0.2), transparent 70%);
+}
+
+html[data-theme="dark"][data-glass="solid"] {
+  --glass-bg: #1e1d21;
+  --glass-strong-bg: #1e1d21;
+}
+
 /* R21 — light glass for machines without GPU compositing: blur only on chrome surfaces. */
 html[data-glass="light"] {
   --glass-blur: blur(12px);
@@ -106,7 +156,16 @@ body {
 }
 input,
 textarea,
-[data-selectable] {
+[data-selectable],
+p,
+span,
+li,
+td,
+th,
+code,
+pre,
+blockquote,
+h1, h2, h3, h4, h5, h6 {
   user-select: text;
 }
 ::selection {

@@ -680,9 +680,9 @@ async function boot(): Promise<void> {
       show: false,
       title: BRAND.name,
       icon,
-      backgroundColor: "#F6F3EC",
+      backgroundColor: "#18171a",
       titleBarStyle: "hidden",
-      titleBarOverlay: { color: "#F6F3EC", symbolColor: "#1C1A17", height: 44 },
+      titleBarOverlay: { color: "#18171a", symbolColor: "#f0eee8", height: 44 },
       webPreferences: {
         preload: path.join(__dirname, "preload.cjs"),
         sandbox: true,
@@ -705,6 +705,20 @@ async function boot(): Promise<void> {
       if (!url.startsWith(RENDERER_ORIGIN)) e.preventDefault();
     });
     w.webContents.on("render-process-gone", (_e, d) => logger.log("error", "renderer", "gone", { reason: d.reason }));
+    // Right-click context menu: copy/paste for all, DevTools in dev mode.
+    w.webContents.on("context-menu", (_e, params) => {
+      const items: Electron.MenuItemConstructorOptions[] = [];
+      if (params.selectionText) items.push({ role: "copy" });
+      if (params.isEditable) {
+        items.push({ role: "cut" }, { role: "copy" }, { role: "paste" }, { type: "separator" }, { role: "selectAll" });
+      }
+      if (DEV_URL) {
+        if (items.length) items.push({ type: "separator" });
+        items.push({ label: "Inspect", click: () => w.webContents.inspectElement(params.x, params.y) });
+        items.push({ label: "Reload", click: () => w.webContents.reload() });
+      }
+      if (items.length) Menu.buildFromTemplate(items).popup({ window: w });
+    });
     // Shown once it has painted *and* the data is ready (the window is created before the store is open).
     w.once("ready-to-show", () => {
       void core.then(() => {
